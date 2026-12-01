@@ -9,14 +9,14 @@
 Download YouTube videos programmatically with **HuntAPI**: submit a YouTube URL, poll the job, get a link to the file. Fetch the video metadata (title, duration, thumbnail, views) in a single call.
 
 - **YouTube Video Download API** — 
-- **YouTube Metadata API** — Extract metadata from a media URL without downloading the file.
+- **YouTube Metadata API** — Free: get a media URL's file size and full metadata without downloading the file.
 
 Use it for archiving, AI/transcription pipelines, editing workflows or no-code automations (n8n, Make).
 
 | Endpoint | Request | Credits |
 |---|---|---|
 | [YouTube Video Download API](#youtube-video-download-api) | `GET /v1/video/download` | 1 |
-| [YouTube Metadata API](#youtube-metadata-api) | `GET /v1/media/metadata` | 1 |
+| [YouTube Metadata API](#youtube-metadata-api) | `GET /v1/media/metadata` | — |
 
 ## Table of contents
 
@@ -147,15 +147,15 @@ Prefer push over polling? Pass `webhook_url` and the result is POSTed to your en
 
 ## YouTube Metadata API
 
-Extract metadata from a media URL without downloading the file.
+Free: get a media URL's file size and full metadata without downloading the file.
 
-`GET https://api.huntapi.com/v1/media/metadata` · **1 credit per request** · [API reference](https://app.huntapi.com/openapi)
+`GET https://api.huntapi.com/v1/media/metadata` · **— credit per request** · [API reference](https://app.huntapi.com/openapi)
 
 ### Request parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `query` | query | string | ✅ | Media URL to inspect (YouTube, Instagram, TikTok, Vimeo, X, Facebook, Twitch, Reddit, etc.). |
+| `query` | query | string | ✅ | Public media URL to inspect: YouTube (videos, Shorts, lives), TikTok, Instagram, Facebook, X, Vimeo, Twitch, Reddit, Dailymotion, SoundCloud and many other video and audio sites, plus Gemini, ChatGPT, Claude and Notebook… |
 
 ### Python example
 
@@ -187,24 +187,35 @@ print(data)
 type YoutubeMetadataApi = {
   metadata?: {
     id?: string;
+    abr?: number;
+    asr?: number;
     ext?: string;
+    fps?: number;
+    tbr?: number;
+    vbr?: number;
+    tags?: string[];
+    album?: unknown;
     title?: string;
+    track?: unknown;
     width?: number;
+    acodec?: string;
+    artist?: unknown;
     height?: number;
+    vcodec?: string;
     channel?: string;
     is_live?: boolean;
+    chapters?: {
+      title?: string;
+      end_time?: number;
+      start_time?: number;
+    }[];
     duration?: number;
+    filesize?: number;
+    language?: string;
+    uploader?: string;
     was_live?: boolean;
-    extractor?: string;
-    thumbnail?: string;
-    like_count?: number;
-    view_count?: number;
-    channel_url?: string;
-    description?: string;
-    live_status?: string;
-    upload_date?: number;
-    webpage_url?: string;
-    original_url?: string;
+    age_limit?: number;
+    [key: string]: unknown;
   };
 };
 
@@ -229,24 +240,44 @@ Example response from the API reference, abridged.
 {
   "metadata": {
     "id": "3g3Eow41B6I",
+    "abr": 129.486,
+    "asr": 44100,
     "ext": "mp4",
+    "fps": 25,
+    "tbr": 6159.209,
+    "vbr": 6029.723,
+    "tags": [
+      "Interview",
+      "comment faire une interview"
+    ],
+    "album": null,
     "title": "Faire une interview Multicam avec UNE SEULE caméra",
-    "width": 640,
-    "height": 360,
+    "track": null,
+    "width": 3840,
+    "acodec": "mp4a.40.2",
+    "artist": null,
+    "height": 2160,
+    "vcodec": "vp9",
     "channel": "Alex Jackson",
     "is_live": false,
+    "chapters": [
+      {
+        "title": "Intro cinématique",
+        "end_time": 34,
+        "start_time": 0
+      },
+      {
+        "title": "Astuce n°1",
+        "end_time": 89,
+        "start_time": 34
+      }
+    ],
     "duration": 432,
+    "filesize": 332659996,
+    "language": "fr",
+    "uploader": "Alex Jackson",
     "was_live": false,
-    "extractor": "Youtube",
-    "thumbnail": "https://i.ytimg.com/vi/3g3Eow41B6I/maxresdefault.jpg",
-    "like_count": 4060,
-    "view_count": 93297,
-    "channel_url": "https://www.youtube.com/channel/UCW0GdGxlRENND_ft84Cp5vg",
-    "description": "🎁 Starter Pack DaVinci Resolve GRATUIT : https://formations.alexjackson.io/starter-pack-davinci-resolve",
-    "live_status": "not_live",
-    "upload_date": 1712188800,
-    "webpage_url": "https://www.youtube.com/watch?v=3g3Eow41B6I",
-    "original_url": "https://www.youtube.com/watch?v=3g3Eow41B6I"
+    "age_limit": 0
   }
 }
 ```
@@ -257,24 +288,29 @@ Example response from the API reference, abridged.
 |---|---|---|
 | `metadata` | object |  |
 | `metadata.id` | string |  |
+| `metadata.abr` | number |  |
+| `metadata.asr` | integer |  |
 | `metadata.ext` | string |  |
+| `metadata.fps` | integer |  |
+| `metadata.tbr` | number |  |
+| `metadata.vbr` | number |  |
+| `metadata.tags` | string[] |  |
+| `metadata.album` | object |  |
 | `metadata.title` | string |  |
+| `metadata.track` | object |  |
 | `metadata.width` | integer |  |
+| `metadata.acodec` | string |  |
+| `metadata.artist` | object |  |
 | `metadata.height` | integer |  |
+| `metadata.vcodec` | string |  |
 | `metadata.channel` | string |  |
 | `metadata.is_live` | boolean |  |
+| `metadata.chapters[]` | object[] |  |
 | `metadata.duration` | integer |  |
+| `metadata.filesize` | integer |  |
+| `metadata.language` | string |  |
+| `metadata.uploader` | string |  |
 | `metadata.was_live` | boolean |  |
-| `metadata.extractor` | string |  |
-| `metadata.thumbnail` | string |  |
-| `metadata.like_count` | integer |  |
-| `metadata.view_count` | integer |  |
-| `metadata.channel_url` | string |  |
-| `metadata.description` | string |  |
-| `metadata.live_status` | string |  |
-| `metadata.upload_date` | integer |  |
-| `metadata.webpage_url` | string |  |
-| `metadata.original_url` | string |  |
 
 ## Code examples in other languages
 
@@ -312,7 +348,7 @@ Create an account on [HuntAPI](https://app.huntapi.com/register), copy your API 
 
 ### How much does a request cost?
 
-Credits per call: `/v1/video/download` **1**, `/v1/media/metadata` **1**. See [HuntAPI pricing](https://www.huntapi.com/pricing).
+Credits per call: `/v1/video/download` **1**. See [HuntAPI pricing](https://www.huntapi.com/pricing).
 
 ### Why is the response a job id?
 
