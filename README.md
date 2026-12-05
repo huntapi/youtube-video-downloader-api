@@ -295,12 +295,12 @@ Example response from the API reference, abridged.
 | `metadata.tbr` | number |  |
 | `metadata.vbr` | number |  |
 | `metadata.tags` | string[] |  |
-| `metadata.album` | object |  |
+| `metadata.album` | null |  |
 | `metadata.title` | string |  |
-| `metadata.track` | object |  |
+| `metadata.track` | null |  |
 | `metadata.width` | integer |  |
 | `metadata.acodec` | string |  |
-| `metadata.artist` | object |  |
+| `metadata.artist` | null |  |
 | `metadata.height` | integer |  |
 | `metadata.vcodec` | string |  |
 | `metadata.channel` | string |  |
