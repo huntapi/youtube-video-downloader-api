@@ -16,7 +16,7 @@ Use it for archiving, AI/transcription pipelines, editing workflows or no-code a
 | Endpoint | Request | Credits |
 |---|---|---|
 | [YouTube Video Download API](#youtube-video-download-api) | `GET /v1/video/download` | 1 |
-| [YouTube Metadata API](#youtube-metadata-api) | `GET /v1/media/metadata` | — |
+| [YouTube Metadata API](#youtube-metadata-api) | `GET /v1/media/metadata` | Free |
 
 ## Table of contents
 
@@ -149,7 +149,7 @@ Prefer push over polling? Pass `webhook_url` and the result is POSTed to your en
 
 Free: get a media URL's file size and full metadata without downloading the file.
 
-`GET https://api.huntapi.com/v1/media/metadata` · **— credit per request** · [API reference](https://app.huntapi.com/openapi)
+`GET https://api.huntapi.com/v1/media/metadata` · **Free** · [API reference](https://app.huntapi.com/openapi)
 
 ### Request parameters
 
